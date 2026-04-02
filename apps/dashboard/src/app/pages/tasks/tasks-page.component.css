@@ -1,0 +1,100 @@
+/* Animated lavender + mint mesh (multi-layer depth) */
+.mesh-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fdfcfa 0%, #f5f0ff 45%, #faf8f5 100%);
+}
+
+.mesh-layer::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%, rgba(196, 181, 253, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 50% at 85% 15%, rgba(167, 243, 208, 0.38) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 50% 85%, rgba(167, 139, 250, 0.2) 0%, transparent 55%);
+  animation: meshDrift 22s ease-in-out infinite;
+}
+
+.dark .mesh-layer {
+  background: linear-gradient(180deg, #0a0c10 0%, #12151c 50%, #0f1117 100%);
+}
+
+.dark .mesh-layer::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%, rgba(124, 58, 237, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 50% at 85% 15%, rgba(52, 211, 153, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 50% 85%, rgba(99, 102, 241, 0.15) 0%, transparent 55%);
+}
+
+@keyframes meshDrift {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+    opacity: 0.92;
+  }
+  33% {
+    transform: scale(1.05) translate(2%, -1.5%) rotate(1deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(1.03) translate(-1.5%, 1%) rotate(-0.5deg);
+    opacity: 0.96;
+  }
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 1rem;
+  box-shadow:
+    0 24px 48px -12px rgba(124, 58, 237, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.cdk-drag-placeholder {
+  min-height: 5rem;
+  border-radius: 1rem;
+  border: 2px dashed rgba(167, 139, 250, 0.35);
+  background: rgba(196, 181, 253, 0.08);
+}
+
+.dark .cdk-drag-placeholder {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Task card — 24px soft shadows + lift */
+.task-lift {
+  @apply rounded-2xl border border-white/60 bg-white/55 p-4 backdrop-blur-frost transition-all duration-300 ease-out dark:border-white/[0.08] dark:bg-slate-950/50;
+  box-shadow:
+    0 24px 48px -16px rgba(15, 23, 42, 0.1),
+    0 8px 24px -8px rgba(124, 58, 237, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.dark .task-lift {
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.task-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 56px -14px rgba(124, 58, 237, 0.15),
+    0 12px 32px -12px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(167, 139, 250, 0.25);
+}
+
+.dark .task-lift:hover {
+  box-shadow:
+    0 28px 56px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(167, 139, 250, 0.25);
+}
