@@ -1,6 +1,6 @@
 # Secure Task Management System
 
-Production-oriented NX monorepo: **NestJS** API (TypeORM, JWT, RBAC), **Angular** dashboard (Tailwind CSS, CDK drag-and-drop), and shared libraries **`@smallu/data`** (DTOs, enums) and **`@smallu/auth`** (permission math, Nest metadata keys, `@RequireRoles`).
+Production-oriented NX monorepo: **NestJS** API (TypeORM, JWT, RBAC), **Angular** dashboard (Tailwind CSS, CDK drag-and-drop), and shared libraries **`data`** (DTOs, enums) and **`auth`** (permission math, Nest metadata keys, `@RequireRoles`).
 
 ## Quick start
 
